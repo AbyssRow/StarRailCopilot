@@ -624,6 +624,11 @@ class ConfigGenerator:
                     value = value.replace(before, after)
                 deep_set(new, keys=path, value=value)
 
+        # Keep fork-only AVD labels in Simplified Chinese so other locales track upstream.
+        if lang != 'zh-CN':
+            new.pop('LinuxAVD', None)
+            new.get('EmulatorInfo', {}).get('Emulator', {}).pop('AndroidAVD', None)
+
         write_file(filepath_i18n(lang), new)
 
     @cached_property
